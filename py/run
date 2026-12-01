@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+if [ -z "$1" ]; then
+    echo "usage: ./run <day> [part=1] [year=$(date +%Y)]" >&2
+    exit 1
+fi
+
+day=$(printf '%02d' "$1")
+part=${2:-1}
+year=${3:-$(date +%Y)}
+root=$(cd "$(dirname "$0")" && pwd)
+script="${year}_d${day}_p${part}.py"
+
+if [ ! -f "$root/aoc/$year/$script" ]; then
+    echo "not found: aoc/$year/$script" >&2
+    exit 1
+fi
+
+cd "$root/aoc/$year"
+PYTHONPATH="$root" exec "$root/.venv/bin/python" "$script"
